@@ -230,3 +230,45 @@ if ('IntersectionObserver' in window) {
   });
 }
 syncMotion();
+
+// A scripted example, isolated from the receptionist and its calendar.
+const sample = document.querySelector('#booking-example');
+const launch = document.querySelector('#try-ava');
+const replies = document.querySelector('#responses');
+if (typeof sample.showModal === 'function') {
+  launch.hidden = false;
+  const times = ['11:30 AM', '2:00 PM'];
+  function scene(caller, ava, actions) {
+    sample.querySelector('#caller').textContent = caller;
+    sample.querySelector('#ava').textContent = ava;
+    replies.replaceChildren();
+    for (const [label, next] of actions) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label;
+      button.addEventListener('click', () => next(label));
+      replies.append(button);
+    }
+    if (sample.open) replies.firstElementChild.focus();
+  }
+  function start() {
+    scene('A haircut on Monday, between 11 and 2?', 'I have 11:30 AM and 2:00 PM. Which works for you?',
+      [[times[0], choose], [times[1], choose], ['Pehla wala', label => choose(times[0], label)]]);
+  }
+  function choose(time, reply = time) {
+    scene(reply, time + ' works. What first name should I use?',
+      [['Aman', name => review(name, time, name)], ['Priya', name => review(name, time, name)]]);
+  }
+  function review(name, time, reply) {
+    const other = times.find(t => t !== time);
+    scene(reply, 'Haircut for ' + name + ' on Monday at ' + time + '. Shall I confirm?',
+      [['Confirm booking', label => scene(label, 'In this example, ' + name + ' is booked for Monday at ' + time + '.', [['Start over', start]])],
+       ['Switch to ' + other, label => review(name, other, label)],
+       ['Cancel', label => scene(label, 'Request cleared. Nothing was booked.', [['Start over', start]])]]);
+  }
+  launch.addEventListener('click', () => {
+    start();
+    sample.showModal();
+  });
+  sample.addEventListener('close', () => launch.focus());
+}

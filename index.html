@@ -90,6 +90,7 @@
         <div class="tags">Python · FastAPI · SQLite · Qwen</div>
         <h3><a href="https://github.com/Adityaada0/voiceops-ai-receptionist/tree/improve/local-receptionist">Offline voice receptionist <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></h3>
         <p>Ask for a haircut between 11 and 2. Ava checks a local calendar, offers matching times and waits for confirmation before booking. The offline branch supports English and common Hinglish requests.</p>
+        <button id="try-ava" class="button small" type="button" aria-haspopup="dialog" hidden>Try a sample booking <span aria-hidden="true">→</span></button>
         <details><summary>How I tested it</summary><p>A caller asking for a time range used to get the last time in that range. I added tests that check both options stay available and that changing a time clears the previous confirmation.</p><a class="link" href="https://github.com/Adityaada0/voiceops-ai-receptionist/blob/improve/local-receptionist/eval/test_conversation.py">Read the conversation tests <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></details>
       </article>
       <article id="deployment">
@@ -153,5 +154,15 @@
     </div>
   </div>
 </footer>
+<dialog id="booking-example" aria-labelledby="example-title" aria-describedby="example-note">
+  <form method="dialog"><button aria-label="Close example" autofocus>×</button></form>
+  <h2 id="example-title">VoiceOps</h2>
+  <p id="example-note">Interactive simulation · No real bookings</p>
+  <div class="dialogue" aria-live="polite" aria-atomic="true">
+    <div><b>You</b><p id="caller"></p></div>
+    <div><b>Ava</b><p id="ava"></p></div>
+  </div>
+  <div id="responses" role="group" aria-label="Choose your reply"></div>
+</dialog>
 </body>
 </html>
