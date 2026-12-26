@@ -225,3 +225,37 @@ body:has(#booking-example[open]) { overflow:hidden }
 .dialogue p { margin:4px 0 0; color:inherit; line-height:1.45 }
 #responses { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px }
 #responses button:first-child { background:var(--ink); color:var(--paper) }
+
+.credentials { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px }
+.credential {
+  --tint:#6c64ef;
+  display:flex; flex-direction:column; gap:24px; padding:24px;
+  background:linear-gradient(130deg,color-mix(in srgb,var(--tint) 12%,transparent),transparent 70%),var(--paper);
+  border:1px solid var(--rule); border-radius:20px;
+}
+.credential[data-issuer=Oracle] { --tint:#ff6857 }
+.credential[data-issuer=HackerRank] { --tint:#2acc97 }
+.credential:is(:hover,:focus-visible) { text-decoration:none; border-color:var(--tint) }
+.credential strong { font-size:clamp(21px,1.8vw,26px); letter-spacing:-.035em; line-height:1.18 }
+.issuer,.proof,.more-certs { display:flex; align-items:center; gap:12px }
+.issuer { font-size:15px; font-weight:bold }
+.issuer svg {
+  width:40px; height:40px; padding:9px; stroke-linejoin:round; stroke-linecap:round;
+  color:color-mix(in srgb,var(--tint) 62%,var(--ink)); background:color-mix(in srgb,var(--tint) 15%,transparent);
+  border-radius:12px;
+}
+.proof { margin-top:auto; justify-content:space-between; font:14px monospace }
+.proof span { font:bold 14px Arial,sans-serif }
+.more-certs { margin-top:26px; gap:16px 24px; flex-wrap:wrap; font-size:15px }
+@media(max-width:940px) {
+  .credentials { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .nav-inner nav { gap:12px; font-size:14px }
+}
+@media(max-width:590px) {
+  .credentials { grid-template-columns:1fr; gap:13px }
+  .credential { padding:18px; gap:15px }
+  .more-certs { flex-direction:column; align-items:flex-start }
+}
+@media(max-width:390px) {
+  .nav-inner nav { gap:5px; font-size:12px }
+}

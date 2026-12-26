@@ -223,7 +223,7 @@ if ('IntersectionObserver' in window) {
       observer.unobserve(entry.target);
     }
   });
-  document.querySelectorAll('.section-head,article,.pr,#about > div,#skills li,footer .wrap').forEach((el,i)=>{
+  document.querySelectorAll('.section-head,article,.pr,.credential,#about > div,#skills li,footer .wrap').forEach((el,i)=>{
     el.classList.add('reveal','waiting');
     el.style.setProperty('--stagger',(i%3)*65+'ms');
     observer.observe(el);
