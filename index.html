@@ -16,6 +16,7 @@
   <script defer src="js/creative.js"></script>
 </head>
 <body>
+<canvas id="network" aria-hidden="true"></canvas>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
   <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19M4 13l8 8 8-8"/></symbol>
@@ -23,49 +24,62 @@
   <symbol id="merge" viewBox="0 0 24 24"><circle cx="6" cy="5" r="3"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="13" r="3"/><path d="M6 8v8M6 8q1 5 9 5"/></symbol>
 </svg>
 <a href="#hero" class="skip">Skip to content</a>
-<header class="wrap">
+<header><div class="wrap nav-inner">
   <a class="brand" href="#hero" aria-label="Aditya Awathare home">AA<span>.</span></a>
   <nav aria-label="Main">
     <a href="#projects">Projects</a><a href="#open-source">Open source</a><a href="#about">About</a>
   </nav>
   <div class="controls">
+    <button id="motion" hidden type="button" aria-label="Pause animations">
+      <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path class="pause" d="M8 5v14M16 5v14" stroke-width="4"/><path class="play" d="M6 4v16l13-8Z" fill="currentColor"/></svg>
+    </button>
     <button id="theme" hidden type="button" aria-label="Switch to light theme">
       <svg viewBox="0 0 24 24" aria-hidden="true" class="icon sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
       <svg viewBox="0 0 24 24" aria-hidden="true" class="icon moon"><path d="M21 14A9 9 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/></svg>
     </button>
     <a class="button small" href="#contact">Get in touch <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
   </div>
-</header>
+</div><div class="progress"></div></header>
 <main>
   <section id="hero" class="wrap">
     <div class="intro">
       <div class="eyebrow">AI &amp; Backend Engineer</div>
-      <h1>Aditya<br><span class="surname">Awathare</span><span>.</span></h1>
-      <p>I build voice assistants, computer vision tools and the backend systems behind them. I also contribute to Microsoft APM and Ultralytics YOLO.</p>
+      <div class="status"><i></i> Open to collaboration</div>
+      <h1><span class="hello">Hi, I&rsquo;m </span><span class="first">Aditya</span><br><span class="surname">Awathare</span><span>.</span></h1>
+      <div class="typing" aria-hidden="true">&gt; <span>AI &amp; Backend Engineer</span><i></i></div>
+      <p>I build voice assistants, computer vision tools and the backend systems behind them. I contribute to <a href="#open-source">Microsoft APM</a> and <a href="#open-source">Ultralytics YOLO</a>.</p>
       <div class="actions">
         <a href="#projects" class="button">View projects <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
         <a href="assets/Aditya%20Awathare%20RESUME.pdf" class="button outline" target="_blank" rel="noopener">Résumé <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
       </div>
+      <div class="profiles">
+        <a href="https://github.com/Adityaada0">GitHub &#8599;</a>
+        <a href="https://www.linkedin.com/in/connect-with-aditya/">LinkedIn &#8599;</a>
+        <a href="mailto:adityaawathare29@gmail.com">Email &#8599;</a>
+      </div>
     </div>
     <div class="art">
-      <div class="stars" aria-hidden="true"></div>
+      <canvas id="globe" aria-hidden="true"></canvas>
       <div class="disc"></div>
-      <div class="orbit" aria-hidden="true"></div>
+
       <div class="portrait"><img src="images/bg_1.png" alt="Aditya Awathare" width="1320" height="1320" fetchpriority="high"></div>
-      <div class="orbit front" aria-hidden="true"></div>
+      <a class="float voice" href="#voiceops"><span class="badge"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 14v4m6-9v14m6-20v26m6-19v12m6-9v6"/></svg><span>Voice AI<b>VoiceOps</b></span></span></a>
+      <a class="float source" href="#open-source"><span class="badge"><svg aria-hidden="true"><use href="#merge"/></svg><span>Open source<b>5 merged PRs</b></span></span></a>
       <svg class="spark" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0v100M0 50h100M15 15l70 70M15 85l70-70" stroke="currentColor" stroke-width="13"/></svg>
       <svg class="scribble" aria-hidden="true" viewBox="0 0 125 95"><path d="M6 75Q59 94 58 42C57 18 35 34 47 48S93 57 113 12M89 23l25-13 2 27" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <div class="location"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg> Nagpur, India</div>
     </div>
+    <a class="scroll" href="#projects"><i></i> Scroll to explore</a>
   </section>
 
   <section class="wrap block" id="projects">
     <div class="section-head"><h2>Selected projects<span>.</span></h2><a class="link" href="https://github.com/Adityaada0?tab=repositories">All repositories <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
     <div class="grid">
-      <article>
+      <article id="voiceops">
         <a class="cover sound" aria-label="VoiceOps offline source on GitHub" href="https://github.com/Adityaada0/voiceops-ai-receptionist/tree/improve/local-receptionist">
           <div class="wave" aria-hidden="true"><i style="--h:4%"></i><i style="--h:12%"></i><i style="--h:18%"></i><i style="--h:8%"></i><i style="--h:6%"></i><i style="--h:17%"></i><i style="--h:15%"></i><i style="--h:6%"></i><i style="--h:11%"></i><i style="--h:21%"></i><i style="--h:16%"></i><i style="--h:9%"></i><i style="--h:28%"></i><i style="--h:28%"></i><i style="--h:27%"></i><i style="--h:32%"></i><i style="--h:38%"></i><i style="--h:49%"></i><i style="--h:23%"></i><i style="--h:46%"></i><i style="--h:44%"></i><i style="--h:30%"></i><i style="--h:30%"></i><i style="--h:25%"></i><i style="--h:32%"></i><i style="--h:14%"></i><i style="--h:19%"></i><i style="--h:29%"></i><i style="--h:18%"></i><i style="--h:20%"></i><i style="--h:24%"></i><i style="--h:39%"></i><i style="--h:31%"></i><i style="--h:30%"></i><i style="--h:58%"></i><i style="--h:35%"></i><i style="--h:57%"></i><i style="--h:56%"></i><i style="--h:71%"></i><i style="--h:76%"></i><i style="--h:43%"></i><i style="--h:92%"></i><i style="--h:65%"></i><i style="--h:73%"></i><i style="--h:74%"></i><i style="--h:63%"></i><i style="--h:78%"></i><i style="--h:35%"></i><i style="--h:64%"></i><i style="--h:55%"></i><i style="--h:38%"></i><i style="--h:40%"></i><i style="--h:29%"></i><i style="--h:37%"></i><i style="--h:17%"></i><i style="--h:23%"></i><i style="--h:30%"></i><i style="--h:16%"></i><i style="--h:17%"></i><i style="--h:23%"></i><i style="--h:31%"></i><i style="--h:23%"></i><i style="--h:25%"></i><i style="--h:47%"></i><i style="--h:27%"></i><i style="--h:39%"></i><i style="--h:40%"></i><i style="--h:46%"></i><i style="--h:39%"></i><i style="--h:20%"></i><i style="--h:40%"></i><i style="--h:26%"></i><i style="--h:17%"></i><i style="--h:18%"></i><i style="--h:22%"></i><i style="--h:14%"></i><i style="--h:5%"></i><i style="--h:15%"></i><i style="--h:17%"></i><i style="--h:6%"></i><i style="--h:7%"></i><i style="--h:17%"></i><i style="--h:13%"></i><i style="--h:4%"></i><i style="--h:12%"></i></div>
           <b>VoiceOps</b>
+          <span class="transcript" aria-hidden="true">Anything between 11 and 2?</span>
         </a>
         <div class="tags">Python · FastAPI · SQLite · Qwen</div>
         <h3><a href="https://github.com/Adityaada0/voiceops-ai-receptionist/tree/improve/local-receptionist">Offline voice receptionist <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></h3>
@@ -74,7 +88,7 @@
       </article>
       <article>
         <a class="cover deploy" aria-label="Deployment service on GitHub" href="https://github.com/Adityaada0/Deployment-Service-using-S3">
-          <div class="console" aria-hidden="true"><div><i></i><i></i><i></i></div><code>$ deploy portfolio<br><em>✓</em> Build complete<br><em>✓</em> Uploaded to S3<br><em>↗</em> Deployment ready</code></div>
+          <div class="console" aria-hidden="true"><div><i></i><i></i><i></i></div><code><span>$ deploy portfolio</span><span><em>&#10003;</em> Build complete</span><span><em>&#10003;</em> Uploaded to S3</span><span><em>&#8599;</em> Deployment ready</span></code></div>
         </a>
         <div class="tags">React · Redis · WebSockets · AWS S3</div>
         <h3><a href="https://github.com/Adityaada0/Deployment-Service-using-S3">GitHub to S3 deployment <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></h3>
@@ -99,7 +113,8 @@
     <div>
       <h2>About me<span>.</span></h2>
       <p>I’m a software engineer based in Nagpur, India. I like finding the input that breaks an assumption, whether it’s an image with five channels or a caller who changes their mind halfway through booking.</p>
-      <p id="skills">I work mainly in Python and TypeScript. I speak English, Hindi and Marathi.</p>
+      <p>I speak English, Hindi and Marathi.</p>
+      <ul id="skills" aria-label="Technologies"><li>Python</li><li>TypeScript</li><li>FastAPI</li><li>Django</li><li>YOLO</li><li>Redis</li><li>AWS S3</li></ul>
       <a class="link" href="assets/Aditya%20Awathare%20RESUME.pdf">View résumé (PDF) <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
     </div>
     <div class="background" id="resume">
