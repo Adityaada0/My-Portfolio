@@ -44,7 +44,6 @@
   & .location { background:#101430ed; border:1px solid #a4a2ff80; transform:none; box-shadow:0 8px 24px #0005 }
   & .location { background:#101430ed; border:1px solid #a4a2ff80; transform:none; box-shadow:0 8px 24px #0005 }
   & .art { isolation:isolate; width:84% }
-  & .portrait img { filter:drop-shadow(-5px 2px 13px #3237a7aa) }
   & .disc {
     background:radial-gradient(ellipse at 67% 65%,#10152e 18%,#342580 52%,#8653ff 80%,#c7a9ff);
     border:1px solid #bbbcffb0;
@@ -114,7 +113,7 @@ main { overflow:clip }
   & .scroll i::after { content:""; width:3px; height:6px; border-radius:3px; background:var(--accent) }
   & .art { width:87%; margin:0; background:radial-gradient(ellipse,#673af070 5%,#5852e737 51%,transparent 71%) }
   & .portrait { top:-4%; border-radius:0; mask-image:linear-gradient(black 78%,transparent 100%) }
-  & .portrait img { left:-5%; height:100%; bottom:0; filter:drop-shadow(0 0 22px #6950fd4a) }
+  & .portrait img { left:4%; height:90%; bottom:0; filter:drop-shadow(0 0 22px #6950fd4a) }
   & .location { bottom:-1%; right:50%; transform:translateX(50%); font-weight:400; white-space:nowrap }
   & .float { position:absolute; padding-top:10px }
   & .badge { display:flex; pointer-events:none; align-items:center; gap:12px; font:12px/1.5 Arial,sans-serif; color:#bec7ea; padding:12px 16px; background:#0c1025e6; backdrop-filter:blur(12px); border:1px solid #8377ff8c; border-radius:16px; box-shadow:0 8px 36px #05062180 }
@@ -123,7 +122,7 @@ main { overflow:clip }
   & .float b { display:block; font-size:15px; color:white }
   & .float svg { width:36px; height:36px; padding:7px; stroke:#071228; stroke-width:2; stroke-linecap:round; fill:none; background:var(--spectrum); border-radius:11px }
   & .voice { left:-8%; bottom:15% }
-  & .source { right:-8%; top:-1% }
+  & .source { right:-8%; top:-7% }
   & .block { position:relative; padding-block:80px }
   & article { background:#0d1123e8; border:1px solid #8377ff47; border-radius:24px; padding:14px 14px 28px; transition:border-color .3s }
   & article:hover { border-color:#877fff }
@@ -162,7 +161,7 @@ main { overflow:clip }
   [data-theme=dark] .badge { font-size:11px; padding:8px 10px; gap:7px }
   [data-theme=dark] .float b { font-size:13px }
   [data-theme=dark] .float svg { width:28px; height:28px; padding:5px }
-  [data-theme=dark] .source { top:-3% }
+  [data-theme=dark] .source { top:-11% }
   nav { gap:20px }
   .controls { gap:6px }
 }
@@ -177,7 +176,7 @@ main { overflow:clip }
   [data-theme=dark] .profiles, [data-theme=dark] .actions { justify-content:center }
   [data-theme=dark] .scroll { display:none }
   [data-theme=dark] .art { width:min(76%,355px) }
-  [data-theme=dark] .source { right:-13%; top:0 }
+  [data-theme=dark] .source { right:-13%; top:-7% }
   [data-theme=dark] .voice { left:-13% }
   [data-theme=dark] .location { bottom:-5% }
   [data-theme=dark] .block { padding-block:44px }
@@ -188,7 +187,7 @@ main { overflow:clip }
   [data-theme=dark] .float svg { width:24px; height:24px; padding:4px }
   [data-theme=dark] .badge { padding:6px 8px; border-radius:10px }
   [data-theme=dark] .float b { font-size:11px }
-  [data-theme=dark] .source { top:-6% }
+  [data-theme=dark] .source { top:-10% }
   [data-theme=dark] .typing { font-size:16px }
   .nav-inner nav { gap:10px }
   .controls { gap:4px }

@@ -1,6 +1,26 @@
 const root = document.documentElement;
 const toggle = document.querySelector('#theme');
 
+const copyButton = document.querySelector('#copy-email');
+const copyStatus = document.querySelector('#copy-status');
+const email = document.querySelector('.email');
+if (navigator.clipboard?.writeText) {
+  let resetStatus;
+  copyButton.hidden = false;
+  copyButton.addEventListener('click', async () => {
+    clearTimeout(resetStatus);
+    try {
+      await navigator.clipboard.writeText(email.textContent.trim());
+      copyStatus.textContent = 'Email copied';
+    } catch {
+      const selection = window.getSelection();
+      selection.selectAllChildren(email);
+      copyStatus.textContent = 'Address selected. Use Copy to save it.';
+    }
+    resetStatus = setTimeout(() => { copyStatus.textContent = ''; }, 4000);
+  });
+}
+
 function setTheme(theme) {
   root.dataset.theme = theme;
   const label = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';

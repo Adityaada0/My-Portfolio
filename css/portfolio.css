@@ -30,7 +30,7 @@ p { font-size:17px; color:#4b4b47; line-height:1.62; max-width:54ch; margin:14px
 .disc,.portrait { position:absolute; inset:0; border-radius:50% }
 .disc { background:var(--accent); background-image:radial-gradient(#77270836 .7px,transparent .95px); background-size:4px 4px }
 .portrait { overflow:hidden; border-radius:0 0 50% 50%; top:-11%; border-bottom-left-radius:50% 45.05%; border-bottom-right-radius:50% 45.05% }
-.portrait img { position:absolute; height:103%; width:auto; transform:scaleX(-1); bottom:-1px; left:-10% }
+.portrait img { position:absolute; height:98%; width:auto; bottom:-1px; left:-1% }
 .spark,.scribble,.location { position:absolute }
 .spark { width:19%; top:3%; right:0; transform:rotate(12deg) }
 .scribble { width:23%; left:-14%; bottom:12%; transform:rotate(-4deg) }
@@ -69,7 +69,11 @@ summary { width:fit-content; cursor:pointer; font-size:15px; font-weight:bold }
 .background details { padding-top:20px; border-top:1px solid var(--rule) }
 .background a { display:block; margin-top:14px }
 footer { background:var(--ink); color:var(--paper); padding:70px 0 36px }
-.email { display:inline-block; font-size:clamp(18px,2.2vw,32px); margin:18px 0 48px; letter-spacing:-.03em }
+.contact-line { display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin:18px 0 48px }
+.email { font-size:clamp(17px,2.2vw,32px); letter-spacing:-.03em }
+#copy-email { color:inherit; background:transparent; border:1px solid #89899e; border-radius:24px; padding:12px 18px; font:600 14px Arial,sans-serif; cursor:pointer }
+#copy-email:hover { border-color:var(--accent) }
+#copy-status { font-size:14px }
 .bottom { gap:24px; border-top:1px solid #484844; padding-top:26px; flex-wrap:wrap }
 .bottom a:last-child { margin-left:auto }
 @media(max-width:900px) {
