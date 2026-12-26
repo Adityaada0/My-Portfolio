@@ -44,11 +44,7 @@
   & .location { background:#101430ed; border:1px solid #a4a2ff80; transform:none; box-shadow:0 8px 24px #0005 }
   & .location { background:#101430ed; border:1px solid #a4a2ff80; transform:none; box-shadow:0 8px 24px #0005 }
   & .art { isolation:isolate; width:87%; margin:0 }
-  & .disc {
-    background:linear-gradient(135deg,#7144d4,#38207e 43%,#144994 82%,#3286c5);
-    border:1px solid #bcbfff90;
-    box-shadow:inset -14px -15px 55px #3aebff42,0 8px 58px #7654ff44;
-  }
+  & .disc { display:none }
 }
 @media (prefers-reduced-motion:no-preference) {
   [data-theme=dark] h1 { animation:arrive .65s ease-out }
@@ -119,7 +115,11 @@ main { overflow:clip }
   & .float b { display:block; font-size:15px; color:white }
   & .float svg { width:36px; height:36px; padding:7px; stroke:#071228; stroke-width:2; stroke-linecap:round; fill:none; background:var(--spectrum); border-radius:11px }
   & .voice { left:-8%; bottom:15% }
-  & .source { right:-11%; top:52% }
+  & .source { right:-11%; top:56% }
+  & .vision { left:-10%; top:12% }
+  & .cloud { right:-10%; top:2% }
+  & .vision svg { background:linear-gradient(130deg,#ad86ff,#93a9ff) }
+  & .cloud svg { background:linear-gradient(130deg,#57caff,#66f0dc) }
   & .block { position:relative; padding-block:80px }
   & article { background:#0d1123e8; border:1px solid #8377ff47; border-radius:24px; padding:14px 14px 28px; transition:border-color .3s }
   & article:hover { border-color:#877fff }
@@ -142,10 +142,13 @@ main { overflow:clip }
   [data-theme=dark]:not([data-paused]) {
     & .badge { animation:bob 4.5s ease-in-out infinite }
     & .voice .badge { animation-delay:-2s }
+    & .vision .badge { animation-delay:-1s }
+    & .cloud .badge { animation-delay:-3s }
     & .typing i { animation:caret 1s step-end infinite }
     & .scroll i::after { animation:mouse 1.8s ease-in-out infinite }
     & .status i { animation:beacon 1.4s ease-in-out alternate infinite }
-    & .art { translate:var(--dx,0) var(--dy,0); transition:translate .4s ease-out }
+    & .portrait { translate:var(--dx,0) var(--dy,0); transition:translate .35s ease-out }
+    & #globe { translate:calc(-1 * var(--dx,0px)) calc(-1 * var(--dy,0px)); transition:translate .6s ease-out }
     & .wave i { animation:pulse .67s ease-in-out infinite alternate; animation-delay:var(--delay) }
     & .sound:hover i { animation-duration:.32s }
     & .console code span { animation:logline 7s ease-out infinite; animation-delay:calc(var(--step) * .58s - 2.8s) }
@@ -174,6 +177,8 @@ main { overflow:clip }
   [data-theme=dark] .art { width:min(76%,355px) }
   [data-theme=dark] .source { right:-13% }
   [data-theme=dark] .voice { left:-13% }
+  [data-theme=dark] .vision { left:-14% }
+  [data-theme=dark] .cloud { right:-14% }
   [data-theme=dark] .location { bottom:-5% }
   [data-theme=dark] .block { padding-block:44px }
   [data-theme=dark] article { padding:8px 8px 22px }
@@ -191,7 +196,7 @@ main { overflow:clip }
   .small { padding:9px 12px }
 }
 @media (max-width:480px), (min-width:741px) and (max-width:1100px) {
-  [data-theme=dark] .source svg { display:none }
+  [data-theme=dark] :is(.source,.vision,.cloud) svg { display:none }
 }
 
 @keyframes beacon { to { opacity:.55; scale:1.4 } }

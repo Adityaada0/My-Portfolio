@@ -182,7 +182,11 @@ window.addEventListener('pointermove', e=>{
   art.style.setProperty('--dx',(e.clientX/width-.5)*18+'px');
   art.style.setProperty('--dy',(e.clientY/height-.5)*14+'px');
 });
-document.addEventListener('pointerleave',()=>{pointer.x=-1000;});
+document.addEventListener('pointerleave',()=>{
+  pointer.x=-1000;
+  art.style.removeProperty('--dx');
+  art.style.removeProperty('--dy');
+});
 window.addEventListener('click', e=>{
   if (paused || reduced.matches || root.dataset.theme==='light' || e.target.closest('a,button,summary')) return;
   for (const p of nodes) {
