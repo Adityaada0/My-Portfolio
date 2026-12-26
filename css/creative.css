@@ -129,9 +129,10 @@ main { overflow:clip }
   & .pr b { transition:translate .2s }
   & .pr:hover b { translate:4px 0 }
   & #skills li { color:#bdb7ff; background:#181735 }
-  & .background { border-left:1px solid #7372ab; padding:0 0 0 26px }
-  & .background h3 { position:relative }
-  & .background h3:before { content:""; position:absolute; width:11px; height:11px; left:-32px; top:7px; background:var(--spectrum); border-radius:50%; box-shadow:0 0 12px #858aff }
+  & .journey li > .icon { background:#191938; border-color:#7264c3; color:#b8afff; box-shadow:0 0 18px #877bff25 }
+  & .journey li:nth-child(even) > .icon { color:#79e6ff; background:#0b2136; border-color:#357eac }
+  & .journey li:not(:last-child)::before { background:linear-gradient(#7264c3,#357eac) }
+  & .journey small, & .journey a .icon { color:#81dfff }
 }
 @keyframes bob { 50% { translate:0 -10px } }
 @keyframes caret { 50% { opacity:0 } }
@@ -147,6 +148,8 @@ main { overflow:clip }
     & .typing i { animation:caret 1s step-end infinite }
     & .scroll i::after { animation:mouse 1.8s ease-in-out infinite }
     & .status i { animation:beacon 1.4s ease-in-out alternate infinite }
+    & .journey .reveal > .icon { transition:scale .5s ease var(--stagger,0ms) }
+    & .journey .waiting > .icon { scale:.45 }
     & .portrait { translate:var(--dx,0) var(--dy,0); transition:translate .35s ease-out }
     & #globe { translate:calc(-1 * var(--dx,0px)) calc(-1 * var(--dy,0px)); transition:translate .6s ease-out }
     & .wave i { animation:pulse .67s ease-in-out infinite alternate; animation-delay:var(--delay) }

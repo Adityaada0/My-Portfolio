@@ -223,9 +223,10 @@ if ('IntersectionObserver' in window) {
       observer.unobserve(entry.target);
     }
   });
-  document.querySelectorAll('.section-head,article,.pr,.credential,#about > div,#skills li,footer .wrap').forEach((el,i)=>{
+  document.querySelectorAll('.section-head,article,.pr,.credential,#about > div,#skills li,.journey li,footer .wrap').forEach((el,i)=>{
     el.classList.add('reveal','waiting');
-    el.style.setProperty('--stagger',(i%3)*65+'ms');
+    const order=el.closest('.journey') ? [...el.parentElement.children].indexOf(el) : i%3;
+    el.style.setProperty('--stagger',order*65+'ms');
     observer.observe(el);
   });
 }
