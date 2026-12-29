@@ -30,7 +30,7 @@ p { font-size:17px; color:#4b4b47; line-height:1.62; max-width:54ch; margin:14px
 .disc,.portrait { position:absolute; inset:0; border-radius:50% }
 .disc { background:var(--accent); background-image:radial-gradient(#77270836 .7px,transparent .95px); background-size:4px 4px }
 .portrait { overflow:hidden; border-radius:0 0 50% 50%; top:-11%; border-bottom-left-radius:50% 45.05%; border-bottom-right-radius:50% 45.05% }
-.portrait img { position:absolute; height:98%; width:auto; bottom:-1px; left:-1% }
+.portrait img { position:absolute; height:98%; width:auto; bottom:-1px; left:2% }
 .spark,.scribble,.location { position:absolute }
 .spark { width:19%; top:3%; right:0; transform:rotate(12deg) }
 .scribble { width:23%; left:-14%; bottom:12%; transform:rotate(-4deg) }

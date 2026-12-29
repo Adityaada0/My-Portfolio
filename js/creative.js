@@ -54,6 +54,7 @@ if ('IntersectionObserver' in window) {
 }
 const pointer = { x:-1000, y:-1000 };
 let width, height, diameter, frame, last = 0, elapsed = 0;
+let introStart;
 let nodes = [];
 const random = Math.random;
 const dots = Array.from({length:210}, (_, i) => {
@@ -103,15 +104,20 @@ function draw(dt) {
   if (!globeVisible && dt) return;
   const ctx=globe.getContext('2d');
   ctx.clearRect(0,0,diameter,diameter);
-  const r=diameter*.449;
+  // The opening orbit unfolds into the same sphere used for idle rotation.
+  const progress=introStart == null ? 1 : Math.min(1,(performance.now()-introStart)/1050);
+  const orbit=(1-progress)**3;
+  const r=diameter*.449*(1-.24*orbit);
   const sphere=dots.map(({y,radius,phase})=>{
-    const angle=phase+elapsed*.00016;
-    const z=radius*Math.sin(angle);
-    const x=radius*Math.cos(angle);
+    const angle=phase+elapsed*.00016-orbit*(1.7+y*.65);
+    const ring=radius+(1-radius)*orbit;
+    const z=ring*Math.sin(angle);
+    const x=ring*Math.cos(angle);
+    y=y*(1-orbit)+z*.26*orbit;
     return {x:diameter/2+r*(x*.94-y*.34), y:diameter/2+r*(y*.94+x*.34),
       z:r*z, size:1.45+z*.85, alpha:.64+.33*z, color:x>.16?'#51dfff':'#a38eff'};
   });
-  connect(ctx,sphere,r*.345,true);
+  connect(ctx,sphere,r*(.345-.24*orbit),true);
 }
 
 function resize() {
@@ -162,6 +168,12 @@ function syncMotion() {
   word.textContent=roles[0];
   transcript.textContent=lines[0];
   if (root.dataset.theme==='light' || document.hidden) return;
+  if (paused || reduced.matches) introStart=null;
+  else if (introStart===undefined) {
+    introStart=performance.now();
+    art.classList.add('entering');
+    setTimeout(()=>art.classList.remove('entering'),1600);
+  }
   resize();
   if (!paused && !reduced.matches) frame=requestAnimationFrame(tick);
 }
