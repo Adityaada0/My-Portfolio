@@ -1,0 +1,97 @@
+{
+  "active": [],
+  "limit": 6,
+  "merged": [
+    {
+      "date": "2026-12-27",
+      "highlight": true,
+      "kind": "fix",
+      "label": "Google Cloud · GCE Rescue",
+      "number": 339,
+      "repo": "GoogleCloudPlatform/gce-rescue",
+      "stars": 57,
+      "status": "Merged",
+      "text": "Stopped old serial port errors from flagging a successful Windows boot as a failure.",
+      "url": "https://github.com/GoogleCloudPlatform/gce-rescue/pull/339"
+    },
+    {
+      "date": "2026-12-25",
+      "highlight": true,
+      "kind": "fix",
+      "label": "Microsoft APM",
+      "number": 7947,
+      "repo": "microsoft/apm",
+      "stars": 4670,
+      "status": "Merged",
+      "text": "Prevented duplicate packages when a skill reset uses different capitalization.",
+      "url": "https://github.com/microsoft/apm/pull/7947"
+    },
+    {
+      "date": "2026-12-24",
+      "highlight": true,
+      "kind": "test",
+      "label": "Microsoft APM",
+      "number": 7895,
+      "repo": "microsoft/apm",
+      "stars": 4670,
+      "status": "Merged",
+      "text": "Made the OpenCode test catch missing and duplicate installation targets.",
+      "url": "https://github.com/microsoft/apm/pull/7895"
+    },
+    {
+      "date": "2026-12-24",
+      "highlight": true,
+      "kind": "test",
+      "label": "Microsoft APM",
+      "number": 7841,
+      "repo": "microsoft/apm",
+      "stars": 4670,
+      "status": "Merged",
+      "text": "Fixed a test that passed even when the declared MCP server was missing.",
+      "url": "https://github.com/microsoft/apm/pull/7841"
+    },
+    {
+      "date": "2026-12-25",
+      "highlight": true,
+      "kind": "fix",
+      "label": "xdfdet",
+      "number": 72,
+      "repo": "mertkayacs/xdfdet",
+      "stars": 17,
+      "status": "Merged",
+      "text": "Restored MOV, AVI and MKV clips to training and evaluation alongside MP4.",
+      "url": "https://github.com/mertkayacs/xdfdet/pull/72"
+    },
+    {
+      "date": "2026-12-24",
+      "highlight": true,
+      "kind": "fix grayscale conversion of multispectral numpy inputs",
+      "label": "Ultralytics YOLO",
+      "number": 27936,
+      "repo": "ultralytics/ultralytics",
+      "stars": 64613,
+      "status": "Merged",
+      "text": "Fixed grayscale conversion for multispectral images with more than four channels.",
+      "url": "https://github.com/ultralytics/ultralytics/pull/27936"
+    }
+  ],
+  "projects": {
+    "deployment": {
+      "description": "This project takes React Project build it and put it on s3 and with s3 static hosting, users could use it put there react project on Internet ",
+      "forks": 0,
+      "language": "TypeScript",
+      "name": "Deployment-Service-using-S3",
+      "stars": 1,
+      "url": "https://github.com/Adityaada0/Deployment-Service-using-S3"
+    },
+    "voiceops": {
+      "description": "Autonomous AI Voice Receptionist — Groq + Orpheus TTS, RAG, MCP, FastAPI. Books appointments, answers FAQs, browser voice demo.",
+      "forks": 0,
+      "language": "Python",
+      "name": "voiceops-ai-receptionist",
+      "stars": 0,
+      "url": "https://github.com/Adityaada0/voiceops-ai-receptionist"
+    }
+  },
+  "user": "Adityaada0"
+}
