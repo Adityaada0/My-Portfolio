@@ -1,0 +1,40 @@
+name: Refresh portfolio data
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/sync.py', 'data/profile.json', '.github/workflows/portfolio.yml']
+permissions:
+  contents: write
+concurrency:
+  group: portfolio-data
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect public GitHub activity
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/sync.py
+      - name: Publish only the snapshot on github-data
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          blob=$(git hash-object -w data/github.json)
+          tree=$(printf '100644 blob %s\tgithub.json\n' "$blob" | git mktree)
+          parents=()
+          if git ls-remote --exit-code origin refs/heads/github-data; then
+            git fetch --depth=1 origin refs/heads/github-data
+            if [[ "$(git rev-parse 'FETCH_HEAD^{tree}')" == "$tree" ]]; then exit 0; fi
+            parents=(-p FETCH_HEAD)
+          fi
+          commit=$(git commit-tree "$tree" "${parents[@]}" -m "Refresh public GitHub activity")
+          git push origin "$commit:refs/heads/github-data"

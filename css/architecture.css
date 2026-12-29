@@ -1,0 +1,52 @@
+.project-actions {display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-block:18px}
+.project-actions #try-ava:not([hidden]) {margin:0}
+.project-actions [data-flow],#architecture button {
+  background:transparent;border:1px solid var(--rule);border-radius:30px;
+  color:inherit;font:inherit;font-size:14px;line-height:1.3;font-weight:600;
+  min-height:44px;padding:10px 17px;cursor:pointer
+}
+.project-actions [data-flow] {border-color:currentColor;font-size:14px}
+.project-actions [data-flow] span {margin-left:6px}
+.project-actions [data-flow]:hover,#architecture button:hover:not(:disabled) {border-color:var(--accent);color:var(--accent)}
+#architecture {
+  width:min(92vw,810px);max-height:90dvh;padding:clamp(18px,4vw,38px);
+  background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:24px;
+  box-shadow:0 24px 90px #0003;overscroll-behavior:contain
+}
+[data-theme=dark] #architecture {background:radial-gradient(ellipse at top left,#222044,#0b0f21 65%)}
+#architecture::backdrop {background:#030519ab;backdrop-filter:blur(7px)}
+body:has(#architecture[open]) {overflow:hidden}
+#architecture form {float:right}
+#architecture form button {width:44px;padding:0;font-size:24px}
+#architecture .eyebrow {margin:0 0 9px}
+#architecture h2 {font-size:clamp(26px,4vw,40px);margin-right:48px}
+.flow-map {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;margin-block:32px 26px;counter-reset:step}
+#architecture .flow-map button {
+  position:relative;counter-increment:step;border-radius:14px;padding:14px 2px;
+  font-size:14px;line-height:1.35;transition:background-color .22s,border-color .22s
+}
+.flow-map button::before {display:block;content:counter(step,decimal-leading-zero);font:600 12px monospace;opacity:.72;margin-bottom:8px}
+.flow-map button:not(:last-child)::after {
+  position:absolute;top:50%;left:100%;width:24px;text-align:center;transform:translateY(-50%);content:'→';font-size:17px;color:var(--ink)
+}
+#architecture [aria-current=step] {border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent)}
+#architecture .flow-detail {border-top:1px solid var(--rule);padding:22px 0;min-height:220px}
+#architecture h3 {font-size:23px;line-height:1.2}
+#architecture p {font-size:16px;max-width:none;margin:10px 0 16px}
+.flow-files,.flow-controls {display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.flow-files a {color:inherit;font:600 12px/1.5 monospace;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.flow-controls {justify-content:space-between;border-top:1px solid var(--rule);padding-top:18px;font:600 13px monospace}
+#architecture .flow-controls button:last-child {border-color:currentColor}
+#architecture button:disabled {opacity:.4;cursor:default}
+@media(max-width:650px) {
+  .flow-map {gap:6px;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));margin-block:20px}
+  #architecture .flow-map button {padding:10px 3px;font-size:12px}
+  .flow-map button:not(:last-child)::after {display:none}
+  .flow-map button::before {margin-bottom:3px}
+  #architecture .flow-detail {min-height:0;padding:16px 0}
+  #architecture .flow-controls button {padding:9px 12px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  [data-theme=dark]:not([data-paused]) .flow-map button[aria-current=step] {animation:flow-light .5s ease-out}
+  @keyframes flow-light {from {box-shadow:0 0 0 0 #56e6ff66} to {box-shadow:0 0 0 10px #56e6ff00}}
+}

@@ -13,6 +13,10 @@
   </script>
   <link rel="stylesheet" href="css/portfolio.css">
   <link rel="stylesheet" href="css/creative.css">
+  <link rel="stylesheet" href="css/github.css">
+  <link rel="stylesheet" href="css/architecture.css">
+  <script defer src="js/architecture.js"></script>
+  <script defer src="js/github.js"></script>
   <script defer src="js/creative.js"></script>
 </head>
 <body>
@@ -47,7 +51,7 @@
       <div class="status"><i></i> Open to collaboration</div>
       <h1><span class="hello">Hi, I&rsquo;m </span><span class="first">Aditya</span><br><span class="surname">Awathare</span><span>.</span></h1>
       <div class="typing" aria-hidden="true">&gt; <span>AI &amp; Backend Engineer</span><i></i></div>
-      <p>I build voice assistants, computer vision tools and the backend systems behind them. I contribute to <a href="#open-source">Microsoft APM</a> and <a href="#open-source">Ultralytics YOLO</a>.</p>
+      <p>I build voice assistants, computer vision tools and the backend systems behind them. My open-source work includes <a href="#open-source">Google Cloud</a>, <a href="#open-source">Microsoft APM</a> and <a href="#open-source">Ultralytics YOLO</a>.</p>
       <div class="actions">
         <a href="#projects" class="button">View projects <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
         <a href="https://drive.google.com/file/d/1S9lvtu9CfUKLGIXL-EL8_3DPheuZNXZ-/view?usp=sharing" class="button outline" target="_blank" rel="noopener">Resume <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
@@ -70,7 +74,7 @@
         <span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 0 1-1-10 6.5 6.5 0 0 1 12.5 2 4 4 0 0 1 0 8H17M12 21v-9m-3 3 3-3 3 3"/></svg><span>Cloud<b>AWS S3</b></span></span>
       </a>
       <a class="float voice" href="#voiceops"><span class="badge"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 14v4m6-9v14m6-20v26m6-19v12m6-9v6"/></svg><span>Voice AI<b>VoiceOps</b></span></span></a>
-      <a class="float source" href="#open-source"><span class="badge"><svg aria-hidden="true"><use href="#merge"/></svg><span>Open source<b>5 merged PRs</b></span></span></a>
+      <a class="float source" href="#open-source"><span class="badge"><svg aria-hidden="true"><use href="#merge"/></svg><span>Open source<b>6 merged PRs</b></span></span></a>
       <svg class="spark" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0v100M0 50h100M15 15l70 70M15 85l70-70" stroke="currentColor" stroke-width="13"/></svg>
       <svg class="scribble" aria-hidden="true" viewBox="0 0 125 95"><path d="M6 75Q59 94 58 42C57 18 35 34 47 48S93 57 113 12M89 23l25-13 2 27" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <div class="location"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg> Nagpur, India</div>
@@ -90,7 +94,10 @@
         <div class="tags">Python · FastAPI · SQLite · Qwen</div>
         <h3><a href="https://github.com/Adityaada0/voiceops-ai-receptionist/tree/improve/local-receptionist">Offline voice receptionist <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></h3>
         <p>Ask for a haircut between 11 and 2. Ava checks a local calendar, offers matching times and waits for confirmation before booking. The offline branch supports English and common Hinglish requests.</p>
-        <button id="try-ava" class="button small" type="button" aria-haspopup="dialog" hidden>Try a sample booking <span aria-hidden="true">→</span></button>
+        <div class="project-actions">
+          <button type="button" data-flow="voiceops" aria-haspopup="dialog" hidden>How it works <span aria-hidden="true">↗</span></button>
+          <button id="try-ava" class="button small" type="button" aria-haspopup="dialog" hidden>Try a sample booking <span aria-hidden="true">→</span></button>
+        </div>
         <details><summary>How I tested it</summary><p>A caller asking for a time range used to get the last time in that range. I added tests that check both options stay available and that changing a time clears the previous confirmation.</p><a class="link" href="https://github.com/Adityaada0/voiceops-ai-receptionist/blob/improve/local-receptionist/eval/test_conversation.py">Read the conversation tests <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></details>
       </article>
       <article id="deployment">
@@ -99,8 +106,10 @@
         </a>
         <div class="tags">React · Redis · WebSockets · AWS S3</div>
         <h3><a href="https://github.com/Adityaada0/Deployment-Service-using-S3">GitHub to S3 deployment <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></h3>
-        <p>Submit a GitHub repository and watch the build logs stream in. A worker builds the site and uploads it to S3. A separate service routes each hostname to the right deployment.</p>
-        <details><summary>How the queue works</summary><p>The API places a build job in Redis so the browser can follow progress over WebSockets while a worker processes the build.</p><a class="link" href="https://github.com/Adityaada0/Deployment-Service-using-S3#how-it-works">See the deployment flow <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></details>
+        <p>Submit a GitHub repository and watch build logs stream over WebSockets. A worker picks up the job from Redis, builds the site and uploads the output to S3.</p>
+        <div class="project-actions">
+          <button type="button" data-flow="deployment" aria-haspopup="dialog" hidden>How it works <span aria-hidden="true">↗</span></button>
+        </div>
       </article>
     </div>
     <div class="other">
@@ -109,12 +118,10 @@
     </div>
   </section>
   <section id="open-source" class="wrap block">
-    <div class="section-head"><h2>Open source<span>.</span></h2><a class="link" href="https://github.com/search?q=is%3Apr+author%3AAdityaada0+is%3Amerged&amp;type=pullrequests">Merged pull requests <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
-    <a class="pr" href="https://github.com/microsoft/apm/pull/7947"><strong><svg class="icon" aria-hidden="true"><use href="#merge"/></svg> Microsoft APM</strong><span>Stopped wildcard skill resets from creating duplicate packages when capitalization differs.</span><b>#7947 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></b></a>
-    <a class="pr" href="https://github.com/ultralytics/ultralytics/pull/27936"><strong><svg class="icon" aria-hidden="true"><use href="#merge"/></svg> Ultralytics YOLO</strong><span>Fixed grayscale conversion for multispectral images with more than four channels.</span><b>#27936 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></b></a>
-    <a class="pr" href="https://github.com/mertkayacs/xdfdet/pull/72"><strong><svg class="icon" aria-hidden="true"><use href="#merge"/></svg> xdfdet</strong><span>Restored MOV, AVI and MKV clips to training and evaluation alongside MP4.</span><b>#72 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></b></a>
-    <a class="pr" href="https://github.com/microsoft/apm/pull/7895"><strong><svg class="icon" aria-hidden="true"><use href="#merge"/></svg> Microsoft APM</strong><span>Made the OpenCode test catch missing and duplicate installation targets.</span><b>#7895 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></b></a>
-    <a class="pr" href="https://github.com/microsoft/apm/pull/7841"><strong><svg class="icon" aria-hidden="true"><use href="#merge"/></svg> Microsoft APM</strong><span>Fixed a test that passed even when the declared MCP server was missing.</span><b>#7841 <svg class="icon" aria-hidden="true"><use href="#out"/></svg></b></a>
+    <div class="section-head"><h2>Open source<span>.</span></h2><a class="link" href="https://github.com/search?q=is%3Apr+author%3AAdityaada0+is%3Amerged+-user%3AAdityaada0+is%3Apublic&amp;type=pullrequests">View all on GitHub <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></div>
+    <div id="github-work">
+      <p>Explore my work in Google Cloud, Microsoft APM, Ultralytics YOLO and xdfdet on GitHub.</p>
+    </div>
   </section>
   <section id="about" class="wrap block grid">
     <div>
@@ -135,7 +142,7 @@
         <li>
           <svg class="icon" aria-hidden="true"><use href="#merge"/></svg>
           <div><h3><a href="#open-source">Open source contributor <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a></h3><small>Dec 2026</small></div>
-          <p>Five merged pull requests across Microsoft APM, Ultralytics YOLO and xdfdet.</p>
+          <p id="journey-github">6 merged pull requests across 4 external repositories.</p>
         </li>
         <li>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"/></svg>
@@ -203,11 +210,21 @@
     <div class="bottom">
       <a href="https://github.com/Adityaada0"><span class="social-icon" aria-hidden="true">&#xf09b;</span>GitHub <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
       <a href="https://www.linkedin.com/in/connect-with-aditya/"><span class="social-icon" aria-hidden="true">&#xf08c;</span>LinkedIn <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
-      <a href="tel:+917666855313">Call me <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
       <a href="#hero">Back to top ↑</a>
     </div>
   </div>
 </footer>
+<dialog id="architecture" aria-labelledby="flow-title">
+  <form method="dialog"><button aria-label="Close walkthrough" autofocus>×</button></form>
+  <div class="eyebrow">Project walkthrough</div>
+  <h2 id="flow-title"></h2>
+  <div class="flow-map" role="group" aria-label="Choose a step"></div>
+  <div class="flow-detail" aria-live="polite" aria-atomic="true">
+    <h3></h3><p></p>
+    <div class="flow-files"></div>
+  </div>
+  <div class="flow-controls"><button type="button">← Back</button><span></span><button type="button">Next →</button></div>
+</dialog>
 <dialog id="booking-example" aria-labelledby="example-title" aria-describedby="example-note">
   <form method="dialog"><button aria-label="Close example" autofocus>×</button></form>
   <h2 id="example-title">VoiceOps</h2>
@@ -218,5 +235,6 @@
   </div>
   <div id="responses" role="group" aria-label="Choose your reply"></div>
 </dialog>
+<script id="github-snapshot" type="application/json">{"active":[],"limit":6,"merged":[{"date":"2026-12-27","highlight":true,"kind":"fix","label":"Google Cloud · GCE Rescue","number":339,"repo":"GoogleCloudPlatform/gce-rescue","stars":57,"status":"Merged","text":"Stopped old serial port errors from flagging a successful Windows boot as a failure.","url":"https://github.com/GoogleCloudPlatform/gce-rescue/pull/339"},{"date":"2026-12-25","highlight":true,"kind":"fix","label":"Microsoft APM","number":7947,"repo":"microsoft/apm","stars":4670,"status":"Merged","text":"Prevented duplicate packages when a skill reset uses different capitalization.","url":"https://github.com/microsoft/apm/pull/7947"},{"date":"2026-12-24","highlight":true,"kind":"test","label":"Microsoft APM","number":7895,"repo":"microsoft/apm","stars":4670,"status":"Merged","text":"Made the OpenCode test catch missing and duplicate installation targets.","url":"https://github.com/microsoft/apm/pull/7895"},{"date":"2026-12-24","highlight":true,"kind":"test","label":"Microsoft APM","number":7841,"repo":"microsoft/apm","stars":4670,"status":"Merged","text":"Fixed a test that passed even when the declared MCP server was missing.","url":"https://github.com/microsoft/apm/pull/7841"},{"date":"2026-12-25","highlight":true,"kind":"fix","label":"xdfdet","number":72,"repo":"mertkayacs/xdfdet","stars":17,"status":"Merged","text":"Restored MOV, AVI and MKV clips to training and evaluation alongside MP4.","url":"https://github.com/mertkayacs/xdfdet/pull/72"},{"date":"2026-12-24","highlight":true,"kind":"fix grayscale conversion of multispectral numpy inputs","label":"Ultralytics YOLO","number":27936,"repo":"ultralytics/ultralytics","stars":64613,"status":"Merged","text":"Fixed grayscale conversion for multispectral images with more than four channels.","url":"https://github.com/ultralytics/ultralytics/pull/27936"}],"projects":{"deployment":{"description":"This project takes React Project build it and put it on s3 and with s3 static hosting, users could use it put there react project on Internet ","forks":0,"language":"TypeScript","name":"Deployment-Service-using-S3","stars":1,"url":"https://github.com/Adityaada0/Deployment-Service-using-S3"},"voiceops":{"description":"Autonomous AI Voice Receptionist — Groq + Orpheus TTS, RAG, MCP, FastAPI. Books appointments, answers FAQs, browser voice demo.","forks":0,"language":"Python","name":"voiceops-ai-receptionist","stars":0,"url":"https://github.com/Adityaada0/voiceops-ai-receptionist"}},"user":"Adityaada0"}</script>
 </body>
 </html>

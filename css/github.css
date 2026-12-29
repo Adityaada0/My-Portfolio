@@ -1,0 +1,58 @@
+#github-work,.gh-project {
+  --muted:#565750; --card:#fffdf8; --highlight:#683ac4; --green:#087856;
+}
+[data-theme=dark] :is(#github-work,.gh-project) {
+  --muted:#c0c6db; --card:#0d1123ed; --highlight:#bba6ff; --green:#5ae8bf;
+}
+.repo-grid {display:flex;flex-wrap:wrap;gap:18px}
+.repo-grid .repo-card {flex:1 1 30%;min-width:0;display:flex;flex-direction:column}
+.repo-grid .repo-multiple {flex-basis:100%;order:1}
+.repo-links {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px;flex:1;margin-top:16px}
+.repo-multiple .repo-links {padding-top:16px;border-top:1px solid var(--rule)}
+.repo-links .contribution {display:flex;align-items:flex-start;flex-direction:column;gap:10px;margin:0}
+.repo-links .contribution b {margin-top:auto}
+.gh-stats {display:flex;flex-wrap:wrap;gap:12px 24px;margin:0 0 24px}
+.gh-stats div {display:flex;align-items:center;gap:9px}
+.gh-stats strong {font-size:clamp(24px,2.7vw,34px);letter-spacing:-.065em;line-height:1}
+[data-theme=dark] .gh-stats strong {background:var(--spectrum);color:transparent;background-clip:text}
+.gh-stats span,.merged-pill,.pending-row small,.gh-project,.contribution b {
+  font:600 13px/1.45 'Courier New',monospace;
+}
+.gh-stats span,.gh-project {color:var(--muted)}
+.repo-card,.pending-row {padding:21px 23px;border-radius:18px;border:1px solid var(--rule);background:var(--card);transition:border-color .2s}
+.repo-card:hover,.pending-row:hover {border-color:var(--highlight)}
+.repo-head,.pending-row,.contribution {display:flex;align-items:center;gap:13px}
+.repo-logo {flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:white;color:#382178;font-weight:bold;overflow:hidden}
+.repo-logo img {width:100%;height:100%;object-fit:contain}
+.repo-name,.pending-row strong {font-weight:700;letter-spacing:-.035em;font-size:20px;line-height:1.15;overflow-wrap:anywhere}
+.merged-pill,.pending-row small {margin-left:auto;white-space:nowrap}
+.merged-pill {color:var(--highlight);background:color-mix(in srgb,var(--highlight) 11%,transparent);padding:4px 10px;border-radius:20px}
+.contribution span,.pending-row span:not(.repo-logo) {font-size:16px;line-height:1.52;color:var(--muted);overflow-wrap:anywhere}
+.contribution b {color:var(--highlight);white-space:nowrap}
+.all-repos summary {margin-block:20px}
+#open-source .pending-heading {margin:34px 0 16px;font-size:25px}
+.pending-row {gap:18px;margin-top:12px}
+.pending-row strong {flex:none}
+.pending-row small {color:var(--green)}
+.gh-project {display:inline-block;margin-top:18px;white-space:pre-wrap}
+@media (prefers-reduced-motion:no-preference) {
+  .gh-stats strong {animation:gh-rise .55s ease-out both;animation-timeline:view();animation-range:entry 0% entry 90%}
+  @keyframes gh-rise {from {transform:translateY(12px);opacity:.4}}
+}
+@media(max-width:950px) {
+  .repo-grid .repo-card {flex-basis:100%}
+  .repo-links {grid-template-columns:1fr}
+  .repo-links .contribution + .contribution {border-top:1px solid var(--rule);padding-top:14px}
+  .pending-row {flex-wrap:wrap;gap:12px}
+  .pending-row span:not(.repo-logo) {order:4;width:100%}
+}
+@media(max-width:740px) {
+  .gh-stats {justify-content:flex-start;gap:24px}
+  .gh-stats div {flex-direction:column;gap:3px}
+  .repo-card,.pending-row {padding:16px}
+  .repo-name,.pending-row strong {font-size:17px;flex-shrink:1}
+  .repo-head {gap:9px}
+  .repo-logo {width:31px;height:31px}
+  .gh-stats span,.merged-pill,.gh-project {font-size:11px}
+  .pending-row small {margin-left:0}
+}

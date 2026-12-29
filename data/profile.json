@@ -1,0 +1,28 @@
+{
+  "user": "Adityaada0",
+  "featuredProjects": {
+    "voiceops": "voiceops-ai-receptionist",
+    "deployment": "Deployment-Service-using-S3"
+  },
+  "names": {
+    "GoogleCloudPlatform/gce-rescue": "Google Cloud · GCE Rescue",
+    "microsoft/apm": "Microsoft APM",
+    "ultralytics/ultralytics": "Ultralytics YOLO",
+    "mertkayacs/xdfdet": "xdfdet",
+    "kubeflow/pipelines": "Kubeflow Pipelines"
+  },
+  "highlights": {
+    "GoogleCloudPlatform/gce-rescue#339": "Stopped old serial port errors from flagging a successful Windows boot as a failure.",
+    "microsoft/apm#7947": "Prevented duplicate packages when a skill reset uses different capitalization.",
+    "microsoft/apm#7895": "Made the OpenCode test catch missing and duplicate installation targets.",
+    "microsoft/apm#7841": "Fixed a test that passed even when the declared MCP server was missing.",
+    "ultralytics/ultralytics#27936": "Fixed grayscale conversion for multispectral images with more than four channels.",
+    "mertkayacs/xdfdet#72": "Restored MOV, AVI and MKV clips to training and evaluation alongside MP4.",
+    "kubeflow/pipelines#16890": "Validate scheduling intervals before creating an experiment."
+  },
+  "exclude": [
+    "GoogleCloudPlatform/gce-rescue#316"
+  ],
+  "limit": 6,
+  "activeDays": 90
+}
