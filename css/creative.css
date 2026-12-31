@@ -47,8 +47,7 @@
   & .disc { display:none }
 }
 @media (prefers-reduced-motion:no-preference) {
-  [data-theme=dark] h1 { animation:arrive .65s ease-out }
-  [data-theme=dark] .surname { background-size:160% 100%; animation:shimmer 2s ease-out 2 alternate }
+  .welcome[data-theme=dark] .surname { background-size:160% 100%; animation:shimmer 2s ease-out 2 alternate }
   .console,.cover,.button { transition:transform .26s ease,box-shadow .26s ease }
   .cover:is(:hover,:focus-visible) { transform:translateY(-4px) }
   .deploy:is(:hover,:focus-visible) .console { transform:rotate(0deg) scale(1.05) }
@@ -284,4 +283,84 @@ body:has(#booking-example[open]) { overflow:hidden }
 }
 @media(max-width:390px) {
   .nav-inner nav { gap:5px; font-size:12px }
+}
+
+/* The mark shares its paths with the favicon and the opening scene. */
+header .brand { display:flex; padding:0; transform:none }
+.aa-mark { display:block; scale:1.18; overflow:visible }
+.aa-mark rect { fill:none }
+[data-theme=light] .aa-mark path:nth-child(odd) { stroke:#191917 }
+[data-theme=light] .aa-mark path:nth-child(even) { stroke:#f44d20 }
+#arrival { display:none }
+@media (prefers-reduced-motion:no-preference) {
+  .welcome:not([data-paused]) {
+    & #arrival {
+      --hot:#57e7ff; --cool:#ac92ff;
+      position:fixed; inset:0; z-index:50; display:grid; place-items:center;
+      pointer-events:none; overflow:hidden; animation:retire 1.18s forwards;
+    }
+    &[data-theme=light] #arrival { --hot:#ff5424; --cool:#201e1c }
+    & #arrival::before {
+      content:""; position:absolute; inset:0;
+      background:radial-gradient(circle at center,color-mix(in srgb,var(--hot) 8%,var(--paper)),var(--paper) 42%);
+      animation:open-page .42s ease .68s forwards;
+    }
+    & .axis {
+      display:grid; place-items:center; width:clamp(100px,15vw,142px); height:clamp(100px,15vw,142px); grid-template:100% / 100%;
+      transform-style:preserve-3d; perspective:620px;
+      animation:land .5s cubic-bezier(.68,0,.2,1) .62s both;
+    }
+    & .axis .aa-mark {
+      grid-area:1/1; width:100%; height:100%; scale:1; transform-style:preserve-3d;
+      animation:turn-aa .69s cubic-bezier(.22,.76,.18,1) both;
+    }
+    & .ring {
+      grid-area:1/1; width:205%; aspect-ratio:1; border-radius:50%; position:relative;
+      color:var(--hot); border:1.7px solid color-mix(in srgb,currentColor 62%,transparent);
+      transform-style:preserve-3d; animation:orbit-aa .87s cubic-bezier(.22,.58,.42,1) both;
+    }
+    & .ring:nth-of-type(2) { --tilt:60deg; color:var(--cool); width:187%; animation-delay:.035s }
+    & .ring:nth-of-type(3) { --tilt:120deg; border-style:dashed; width:217%; animation-delay:.07s }
+    & .ring::before,& .ring::after {
+      content:""; position:absolute; top:50%; left:0; width:10px; height:10px; border-radius:50%;
+      background:radial-gradient(circle at 32% 20%,white,currentColor 46%,color-mix(in srgb,currentColor 62%,black));
+      box-shadow:0 0 15px color-mix(in srgb,currentColor 60%,transparent);
+      transform:translate(-50%,-50%) rotateX(-15deg);
+    }
+    & .ring::after { left:100%; width:7px; height:7px }
+    & .brand svg { animation:brand-in 1.12s both }
+    & .intro > * { animation:rise-aa .45s cubic-bezier(.2,.7,.2,1) .76s backwards }
+    & .intro h1 { animation-delay:.81s }
+    & .intro .typing, & .intro p { animation-delay:.90s }
+    & .intro .actions, & .intro .profiles { animation-delay:.97s }
+    &[data-theme=light] .art { animation:rise-aa .55s ease .8s backwards }
+    & .intro > :focus-within { animation:none }
+  }
+}
+@keyframes retire { 99% { visibility:visible } 100% { visibility:hidden } }
+@keyframes land { to { transform:translate(var(--dx-logo),var(--dy-logo)) scale(var(--s-logo)) } }
+@keyframes open-page { to { opacity:0 } }
+@keyframes brand-in { 0%,93% { opacity:0 } }
+@keyframes turn-aa {
+  from { opacity:0; transform:rotateY(-105deg) rotateX(18deg) scale(.64) }
+  35% { opacity:1 }
+  78% { transform:rotateY(12deg) rotateX(-5deg) scale(1.06) }
+  to { transform:rotateY(0) }
+}
+@keyframes orbit-aa {
+  from { opacity:0; transform:rotateZ(calc(var(--tilt,0deg) - 80deg)) rotateX(100deg) scale(.32) }
+  27%,68% { opacity:1 }
+  to { opacity:0; transform:rotateZ(calc(var(--tilt,0deg) + 58deg)) rotateX(52deg) scale(1.22) }
+}
+@keyframes rise-aa { from { opacity:0; translate:0 13px } }
+
+@media (prefers-reduced-motion:no-preference) {
+  [data-theme=dark]:not([data-paused]) .entering {
+    & #globe { animation-delay:.72s }
+    & .portrait { animation-delay:1s }
+    & .float { animation-delay:1.36s }
+    & .cloud { animation-delay:1.44s }
+    & .voice { animation-delay:1.52s }
+    & .source { animation-delay:1.6s }
+  }
 }

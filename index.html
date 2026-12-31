@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aditya Awathare — AI &amp; Backend Engineer</title>
   <meta name="description" content="Projects and open-source work by Aditya Awathare, a software engineer in Nagpur building voice applications, computer vision tools and backend systems.">
-  <link rel="icon" href="assets/favicon_io/favicon.ico">
+  <link rel="icon" href="assets/identity/aa.ico" sizes="16x16 32x32 48x48">
+  <link id="aa-icon" rel="icon" type="image/svg+xml" sizes="any" href="assets/identity/aa.svg">
+  <link rel="apple-touch-icon" href="assets/identity/apple-touch-icon.png">
   <script>
     try {
       if (localStorage.getItem('aditya-theme') === 'light') document.documentElement.dataset.theme = 'light';
@@ -29,7 +31,15 @@
 </svg>
 <a href="#hero" class="skip">Skip to content</a>
 <header><div class="wrap nav-inner">
-  <a class="brand" href="#hero" aria-label="Aditya Awathare home">AA<span>.</span></a>
+  <a class="brand" href="#hero" aria-label="Aditya Awathare home"><svg class="aa-mark" aria-hidden="true" width="44" height="44" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#0c1023"/>
+  <g fill="none" stroke-linejoin="round" stroke-width="7.2" stroke-linecap="round">
+    <path pathLength="1" d="M9 47 24 16 39 47" stroke="#ac92ff"/>
+    <path pathLength="1" d="M25 47 40 16 55 47" stroke="#57e7ff"/>
+    <path pathLength="1" d="M16 36H29" stroke="#ac92ff"/>
+    <path pathLength="1" d="M32 36H49" stroke="#57e7ff"/>
+  </g>
+</svg></a>
   <nav aria-label="Main">
     <a href="#projects">Projects</a><a href="#open-source">Open source</a><a href="#about">About</a><a href="#certifications">Certifications</a>
   </nav>
@@ -44,6 +54,45 @@
     <a class="button small" href="#contact">Get in touch <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
   </div>
 </div><div class="progress"></div></header>
+<div id="arrival" aria-hidden="true">
+  <div class="axis"><i class="ring"></i><i class="ring"></i><i class="ring"></i></div>
+</div>
+<script>
+  (() => {
+    const html = document.documentElement;
+    const splash = document.getElementById('arrival');
+    const icon = document.getElementById('aa-icon');
+    const syncIcon = () => {
+      icon.href = html.dataset.theme === 'light' ? 'assets/identity/aa-light.svg' : 'assets/identity/aa.svg';
+    };
+    syncIcon();
+    new MutationObserver(syncIcon).observe(html,{attributes:true,attributeFilter:['data-theme']});
+    try {
+      if (location.hash || scrollY || document.hidden || sessionStorage.getItem('aa-visited') ||
+          localStorage.getItem('aditya-paused') === 'yes' || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        splash.remove();
+        return;
+      }
+      sessionStorage.setItem('aa-visited','1');
+    } catch { splash.remove(); return; }
+    const logo = document.querySelector('.brand svg');
+    const axis = splash.querySelector('.axis');
+    axis.append(logo.cloneNode(true));
+    html.classList.add('welcome');
+    const end = logo.getBoundingClientRect();
+    axis.style.setProperty('--dx-logo', (end.x + end.width/2 - splash.clientWidth/2) + 'px');
+    axis.style.setProperty('--dy-logo', (end.y + end.height/2 - splash.clientHeight/2) + 'px');
+    axis.style.setProperty('--s-logo', end.width / axis.offsetWidth);
+    const events = ['pointerdown','keydown','wheel','touchstart','resize'];
+    function finish() {
+      html.classList.remove('welcome');
+      splash.remove();
+      for (const name of events) window.removeEventListener(name,finish);
+    }
+    for (const name of events) window.addEventListener(name,finish,{passive:true});
+    setTimeout(finish,1500);
+  })();
+</script>
 <main>
   <section id="hero" class="wrap">
     <div class="intro">
