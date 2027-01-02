@@ -21,7 +21,7 @@
       "label": "Microsoft APM",
       "number": 7947,
       "repo": "microsoft/apm",
-      "stars": 4696,
+      "stars": 4698,
       "status": "Merged",
       "text": "Prevented duplicate packages when a skill reset uses different capitalization.",
       "url": "https://github.com/microsoft/apm/pull/7947"
@@ -33,7 +33,7 @@
       "label": "Microsoft APM",
       "number": 7895,
       "repo": "microsoft/apm",
-      "stars": 4696,
+      "stars": 4698,
       "status": "Merged",
       "text": "Made the OpenCode test catch missing and duplicate installation targets.",
       "url": "https://github.com/microsoft/apm/pull/7895"
@@ -45,7 +45,7 @@
       "label": "Microsoft APM",
       "number": 7841,
       "repo": "microsoft/apm",
-      "stars": 4696,
+      "stars": 4698,
       "status": "Merged",
       "text": "Fixed a test that passed even when the declared MCP server was missing.",
       "url": "https://github.com/microsoft/apm/pull/7841"
@@ -69,7 +69,7 @@
       "label": "Ultralytics YOLO",
       "number": 27936,
       "repo": "ultralytics/ultralytics",
-      "stars": 64675,
+      "stars": 64679,
       "status": "Merged",
       "text": "Fixed grayscale conversion for multispectral images with more than four channels.",
       "url": "https://github.com/ultralytics/ultralytics/pull/27936"
